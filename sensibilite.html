@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>La sensibilité consciente</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+}
+.container{
+    max-width:800px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+h1{
+    text-align:center;
+    color:#2c3e50;
+}
+.question{
+    margin-bottom:25px;
+}
+.question p{
+    font-weight:bold;
+}
+button{
+    background:#3498db;
+    color:white;
+    border:none;
+    padding:12px 20px;
+    border-radius:5px;
+    cursor:pointer;
+}
+button:hover{
+    background:#2980b9;
+}
+#result{
+    margin-top:20px;
+    padding:15px;
+    font-size:20px;
+    font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>SVT - La sensibilité consciente</h1>
+
+<form id="quiz">
+
+<div class="question">
+<p>1. Quel organe sensoriel permet la vision ?</p>
+<label><input type="radio" name="q1" value="0"> L'oreille</label><br>
+<label><input type="radio" name="q1" value="1"> L'œil</label><br>
+<label><input type="radio" name="q1" value="0"> Le nez</label>
+</div>
+
+<div class="question">
+<p>2. Quel stimulus est perçu par l'oreille ?</p>
+<label><input type="radio" name="q2" value="0"> La lumière</label><br>
+<label><input type="radio" name="q2" value="0"> L'odeur</label><br>
+<label><input type="radio" name="q2" value="1"> Le son</label>
+</div>
+
+<div class="question">
+<p>3. Les corpuscules de Meissner répondent à :</p>
+<label><input type="radio" name="q3" value="1"> La pression légère</label><br>
+<label><input type="radio" name="q3" value="0"> La pression forte</label><br>
+<label><input type="radio" name="q3" value="0"> La lumière</label>
+</div>
+
+<div class="question">
+<p>4. Les corpuscules de Pacini répondent à :</p>
+<label><input type="radio" name="q4" value="0"> La pression légère</label><br>
+<label><input type="radio" name="q4" value="1"> La pression forte</label><br>
+<label><input type="radio" name="q4" value="0"> La saveur</label>
+</div>
+
+<div class="question">
+<p>5. Le message nerveux est une activité :</p>
+<label><input type="radio" name="q5" value="0"> Chimique</label><br>
+<label><input type="radio" name="q5" value="1"> Électrique</label><br>
+<label><input type="radio" name="q5" value="0"> Thermique</label>
+</div>
+
+<div class="question">
+<p>6. Le cerveau interprète les messages nerveux.</p>
+<label><input type="radio" name="q6" value="1"> Vrai</label><br>
+<label><input type="radio" name="q6" value="0"> Faux</label>
+</div>
+
+<div class="question">
+<p>7. Les fibres nerveuses conduisent les messages nerveux.</p>
+<label><input type="radio" name="q7" value="1"> Vrai</label><br>
+<label><input type="radio" name="q7" value="0"> Faux</label>
+</div>
+
+<div class="question">
+<p>8. La peau ne contient aucun récepteur sensoriel.</p>
+<label><input type="radio" name="q8" value="0"> Vrai</label><br>
+<label><input type="radio" name="q8" value="1"> Faux</label>
+</div>
+
+<button type="button" onclick="corriger()">Corriger</button>
+
+</form>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+function corriger(){
+
+let score = 0;
+
+for(let i=1;i<=8;i++){
+    let reponse = document.querySelector('input[name="q'+i+'"]:checked');
+
+    if(reponse){
+        score += parseInt(reponse.value);
+    }
+}
+
+document.getElementById("result").innerHTML =
+"Votre score est : " + score + " / 8";
+}
+</script>
+
+</body>
+</html>
